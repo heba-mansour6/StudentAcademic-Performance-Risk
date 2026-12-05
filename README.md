@@ -86,7 +86,7 @@ prediction scenario above but make the models depend heavily on previous grades.
 
 | Stage | Status | Owner |
 |---|---|---|
-| Dataset + EDA + Preprocessing | Done | [Noor Refaat] |
+| Dataset + EDA + Preprocessing | Done | Noor Refaat |
 | Grade categories + Feature engineering + Feature selection + PCA + comparison | Done | Heba Mohamed |
 | Classification (LR, DT, RF) | To do | [Name] |
 | Regression + K-Means | To do | [Name] |
