@@ -81,6 +81,80 @@ accuracy. Both Original and Engineered features will be considered in the modeli
 
 **Note:** the high R2 values are largely driven by `G1` and `G2`, which are consistent with the
 prediction scenario above but make the models depend heavily on previous grades.
+## Part C – Classification (Member 3)
+
+**Notebook:** `Classification_Model.ipynb` (self-contained; upload `student-mat.csv` to Colab, then *Run all*)
+
+**Goal:** predict each student's risk category (`Low` 0-9, `Medium` 10-14, `High` 15-20).
+
+### 1. Preprocessing (leakage-safe)
+
+- `G3` and `Grade_Category` are excluded from the inputs (the category is derived from `G3`).
+- Stratified 80/20 split (316 / 79, `random_state=42`), so class proportions are preserved.
+- Imputation, scaling and one-hot encoding are inside a `Pipeline`, fitted on training folds only.
+- Two scenarios: **A** = with `G1`, `G2` (35 features, mid-year) and **B** = early warning, without any grades (32 features).
+
+### 2. Models
+
+| Model | Role |
+|---|---|
+| Dummy (Most Frequent, Stratified) | Baseline |
+| Logistic Regression | Linear, interpretable |
+| Decision Tree | Rule-based, explainable in the app |
+| Random Forest | Non-linear ensemble |
+
+Class imbalance is handled with `class_weight='balanced'` (no SMOTE on only 395 students), treated as a hyperparameter in the grid search.
+
+### 3. Tuning and Evaluation
+
+- `GridSearchCV`, Stratified 5-Fold on the training set only, scoring = **Macro F1**.
+- Best model is chosen by **CV Macro F1**, never by the test score.
+- Metrics: Accuracy, Balanced Accuracy, Macro F1, **Low Recall** (missing an at-risk student is the costliest error), ROC-AUC (OvR), confusion matrices.
+
+### 4. Results (test set, 79 students)
+
+**Scenario A – with G1, G2**
+
+| Model | Accuracy | Macro F1 | Low Recall | ROC-AUC | CV Macro F1 |
+|---|---|---|---|---|---|
+| Baseline: Most Frequent | 0.481 | 0.217 | 0.000 | 0.500 | 0.218 |
+| Baseline: Stratified Random | 0.405 | 0.371 | 0.346 | 0.524 | 0.348 |
+| Logistic Regression (tuned) | 0.835 | 0.836 | 0.923 | 0.969 | 0.848 |
+| **Decision Tree (tuned, selected)** | 0.873 | 0.894 | 0.885 | 0.954 | **0.910** |
+| Random Forest (tuned) | 0.886 | 0.904 | 0.885 | 0.965 | 0.909 |
+
+The tuned Decision Tree (`max_depth=3`, `min_samples_leaf=3`) was selected by the highest CV Macro F1. It is practically tied with Random Forest (0.910 vs 0.909), and it is far simpler and easier to explain in the app. Tuning also removed the overfitting of the default models (train accuracy 1.00 → 0.905).
+
+**Scenario B – early warning (no grades)**
+
+| Model | Accuracy | Macro F1 | Low Recall | ROC-AUC |
+|---|---|---|---|---|
+| Logistic Regression | 0.519 | 0.480 | 0.462 | 0.597 |
+| Decision Tree | 0.544 | 0.379 | 0.423 | 0.589 |
+| **Random Forest (selected)** | 0.570 | 0.542 | 0.538 | 0.641 |
+
+Removing `G1`/`G2` lowers Macro F1 by **0.35**.
+
+### 5. Error Analysis (Scenario A, best model)
+
+- 69 / 79 correct (87.3%); all 10 errors are **neighbour errors**, and **0** are Low↔High.
+- Missed at-risk students: **3 of 26** `Low` students; false alarms: 7.
+- `High` is predicted perfectly (precision and recall 1.00); `Low` has the lowest precision (0.77).
+- Students with `G3 = 0` (9 in the test set) were classified correctly 88.9% of the time, because they fall in `Low`, so the category thresholds hide the large error that regression has on them.
+
+### 6. Key Findings
+
+1. Every real model beats the baselines; the "Most Frequent" baseline never detects an at-risk student (Low recall 0).
+2. `G2` is by far the most important feature in Scenario A (permutation importance 0.59, all other features about 0).
+3. All mistakes are between neighbouring categories, caused by the hard thresholds at 10 and 15.
+4. Without grades (Scenario B) performance drops sharply (Macro F1 0.89 → 0.54); the strongest non-academic factors are `failures`, `absences` and `Medu`.
+5. The early-warning model is only a screening tool; its output must be shown as an estimate, not a decision.
+
+### 7. Saved Files
+
+`risk_classifier_with_grades.joblib`, `risk_classifier_early_warning.joblib`, `risk_classifier_metadata.json`
+
+Both models are full Pipelines that accept a raw `DataFrame`, so inference preprocessing matches training (verified: the reloaded model reproduces the original predictions).
 
 ## Status
 
@@ -88,7 +162,7 @@ prediction scenario above but make the models depend heavily on previous grades.
 |---|---|---|
 | Dataset + EDA + Preprocessing | Done | Noor Refaat |
 | Grade categories + Feature engineering + Feature selection + PCA + comparison | Done | Heba Mohamed |
-| Classification (LR, DT, RF) | To do | [Name] |
-| Regression + K-Means | To do | [Name] |
-| Streamlit app | To do | [Name] |
-| Report + presentation | To do | [Name] |
+| Classification (LR, DT, RF) | To do | Salma Waleed|
+| Regression + K-Means | To do | Rahma Ahmed |
+| Streamlit app | To do | Youmna  |
+| Report + presentation | To do | Malak |
