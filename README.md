@@ -155,7 +155,54 @@ Removing `G1`/`G2` lowers Macro F1 by **0.35**.
 `risk_classifier_with_grades.joblib`, `risk_classifier_early_warning.joblib`, `risk_classifier_metadata.json`
 
 Both models are full Pipelines that accept a raw `DataFrame`, so inference preprocessing matches training (verified: the reloaded model reproduces the original predictions).
+## Part D – Regression and Clustering (Member 4)
 
+**Notebook:** `Regression_Clustering.ipynb` (self-contained; upload `student-mat.csv` to Colab, then *Run all*)
+
+### 1. Regression: predicting G3
+
+- Same stratified split as Member 3, same Scenarios A (with `G1`, `G2`) and B (without).
+- Leakage-safe `Pipeline`; predictions clipped to 0-20.
+- Baselines: **Mean** (RMSE 4.99) and **G3 = G2** (RMSE 2.56, R² 0.74).
+- Models: Linear, Ridge, Lasso, Decision Tree, Random Forest, Gradient Boosting. `GridSearchCV` (5-fold, RMSE) on the training set only; best model chosen by **CV RMSE**.
+
+| Scenario | Best model | MAE | RMSE | R² |
+|---|---|---|---|---|
+| A – with G1, G2 | Gradient Boosting | 1.25 | 2.06 | 0.83 |
+| B – early warning | Gradient Boosting | 3.44 | 4.55 | 0.17 |
+
+- `G2` is by far the top feature (permutation importance), then `absences`.
+- Students with `G3 = 0` cause most of the error: RMSE 2.06 for all students vs 1.23 without them.
+- Converted to risk categories, the regressor gets Accuracy 0.85 and Low Recall 0.92.
+
+### 2. Clustering: student behaviour groups
+
+- 20 behaviour / lifestyle / family features; **grades excluded** so they can validate the groups afterwards.
+- `absences` log-transformed, all features scaled.
+- K chosen with elbow, Silhouette, Calinski-Harabasz and Davies-Bouldin → **K = 5**.
+- Silhouette is low (0.09), so the groups are segments of a continuum. K-Means vs Ward agreement ARI = 0.36; stability ARI = 0.76 (random starts) / 0.69 (subsamples).
+
+| Group | Students | Mean G3 | % Low | Profile |
+|---|---|---|---|---|
+| 0 | 116 | 9.4 | 37% | Less educated parents, little family support |
+| 1 | 47 | 9.5 | 45% | Receive school support, younger |
+| 2 | 153 | 12.0 | 20% | Educated parents, family support, few failures |
+| 3 | 20 | 6.8 | 65% | Most failures, no wish for higher education |
+| 4 | 59 | 10.3 | 37% | High alcohol, going out, most absences |
+
+Groups differ significantly in G3 (ANOVA p < 0.001) although grades were not used to build them, but they explain only 9.5% of its variance (eta² = 0.095). They are descriptive segments, **not labels for individual students**.
+
+### 3. Key Findings
+
+1. `G2` dominates grade prediction; ML beats the "G3 = G2" baseline only modestly.
+2. Without previous grades the prediction is weak (R² 0.17).
+3. `G3 = 0` students are the main error source and need a two-stage model (future work).
+4. Group 3 is the highest-risk segment (65% Low); Group 2 the lowest (20%).
+5. Behaviour clusters are weakly separated but still carry information about academic risk.
+
+### 4. Saved Files
+
+`grade_regressor_with_grades.joblib`, `grade_regressor_early_warning.joblib`, `behaviour_cluster_pipeline.joblib` (assigns a new student to a group), `regression_clustering_metadata.json`, `cluster_summary_table.csv`
 ## Status
 
 | Stage | Status | Owner |
