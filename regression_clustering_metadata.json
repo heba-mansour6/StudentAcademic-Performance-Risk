@@ -1,0 +1,752 @@
+{
+  "regression_with_grades": {
+    "input_columns": [
+      "school",
+      "sex",
+      "age",
+      "address",
+      "famsize",
+      "Pstatus",
+      "Medu",
+      "Fedu",
+      "Mjob",
+      "Fjob",
+      "reason",
+      "guardian",
+      "traveltime",
+      "studytime",
+      "failures",
+      "schoolsup",
+      "famsup",
+      "paid",
+      "activities",
+      "nursery",
+      "higher",
+      "internet",
+      "romantic",
+      "famrel",
+      "freetime",
+      "goout",
+      "Dalc",
+      "Walc",
+      "health",
+      "absences",
+      "G1",
+      "G2",
+      "Previous_Grades_Avg",
+      "Parental_Education_Avg",
+      "Total_Alcohol"
+    ],
+    "numeric_columns": [
+      "age",
+      "Medu",
+      "Fedu",
+      "traveltime",
+      "studytime",
+      "failures",
+      "famrel",
+      "freetime",
+      "goout",
+      "Dalc",
+      "Walc",
+      "health",
+      "absences",
+      "G1",
+      "G2",
+      "Previous_Grades_Avg",
+      "Parental_Education_Avg",
+      "Total_Alcohol"
+    ],
+    "categorical_columns": [
+      "school",
+      "sex",
+      "address",
+      "famsize",
+      "Pstatus",
+      "Mjob",
+      "Fjob",
+      "reason",
+      "guardian",
+      "schoolsup",
+      "famsup",
+      "paid",
+      "activities",
+      "nursery",
+      "higher",
+      "internet",
+      "romantic"
+    ],
+    "categorical_values": {
+      "school": [
+        "GP",
+        "MS"
+      ],
+      "sex": [
+        "F",
+        "M"
+      ],
+      "address": [
+        "R",
+        "U"
+      ],
+      "famsize": [
+        "GT3",
+        "LE3"
+      ],
+      "Pstatus": [
+        "A",
+        "T"
+      ],
+      "Mjob": [
+        "at_home",
+        "health",
+        "other",
+        "services",
+        "teacher"
+      ],
+      "Fjob": [
+        "at_home",
+        "health",
+        "other",
+        "services",
+        "teacher"
+      ],
+      "reason": [
+        "course",
+        "home",
+        "other",
+        "reputation"
+      ],
+      "guardian": [
+        "father",
+        "mother",
+        "other"
+      ],
+      "schoolsup": [
+        "no",
+        "yes"
+      ],
+      "famsup": [
+        "no",
+        "yes"
+      ],
+      "paid": [
+        "no",
+        "yes"
+      ],
+      "activities": [
+        "no",
+        "yes"
+      ],
+      "nursery": [
+        "no",
+        "yes"
+      ],
+      "higher": [
+        "no",
+        "yes"
+      ],
+      "internet": [
+        "no",
+        "yes"
+      ],
+      "romantic": [
+        "no",
+        "yes"
+      ]
+    },
+    "numeric_ranges": {
+      "age": [
+        15.0,
+        22.0
+      ],
+      "Medu": [
+        0.0,
+        4.0
+      ],
+      "Fedu": [
+        0.0,
+        4.0
+      ],
+      "traveltime": [
+        1.0,
+        4.0
+      ],
+      "studytime": [
+        1.0,
+        4.0
+      ],
+      "failures": [
+        0.0,
+        3.0
+      ],
+      "famrel": [
+        1.0,
+        5.0
+      ],
+      "freetime": [
+        1.0,
+        5.0
+      ],
+      "goout": [
+        1.0,
+        5.0
+      ],
+      "Dalc": [
+        1.0,
+        5.0
+      ],
+      "Walc": [
+        1.0,
+        5.0
+      ],
+      "health": [
+        1.0,
+        5.0
+      ],
+      "absences": [
+        0.0,
+        75.0
+      ],
+      "G1": [
+        3.0,
+        19.0
+      ],
+      "G2": [
+        0.0,
+        19.0
+      ],
+      "Previous_Grades_Avg": [
+        2.0,
+        19.0
+      ],
+      "Parental_Education_Avg": [
+        0.5,
+        4.0
+      ],
+      "Total_Alcohol": [
+        2.0,
+        10.0
+      ]
+    },
+    "model_name": "Gradient Boosting",
+    "output_range": [
+      0,
+      20
+    ],
+    "best_params": {
+      "learning_rate": 0.03,
+      "max_depth": 2,
+      "n_estimators": 200,
+      "subsample": 1.0
+    },
+    "test_metrics": {
+      "MAE": 1.2489137381803723,
+      "RMSE": 2.0630482450113887,
+      "R2": 0.828698183522756,
+      "Within \u00b11": 0.6329113924050633,
+      "Within \u00b12": 0.8607594936708861
+    }
+  },
+  "regression_early_warning": {
+    "input_columns": [
+      "school",
+      "sex",
+      "age",
+      "address",
+      "famsize",
+      "Pstatus",
+      "Medu",
+      "Fedu",
+      "Mjob",
+      "Fjob",
+      "reason",
+      "guardian",
+      "traveltime",
+      "studytime",
+      "failures",
+      "schoolsup",
+      "famsup",
+      "paid",
+      "activities",
+      "nursery",
+      "higher",
+      "internet",
+      "romantic",
+      "famrel",
+      "freetime",
+      "goout",
+      "Dalc",
+      "Walc",
+      "health",
+      "absences",
+      "Parental_Education_Avg",
+      "Total_Alcohol"
+    ],
+    "numeric_columns": [
+      "age",
+      "Medu",
+      "Fedu",
+      "traveltime",
+      "studytime",
+      "failures",
+      "famrel",
+      "freetime",
+      "goout",
+      "Dalc",
+      "Walc",
+      "health",
+      "absences",
+      "Parental_Education_Avg",
+      "Total_Alcohol"
+    ],
+    "categorical_columns": [
+      "school",
+      "sex",
+      "address",
+      "famsize",
+      "Pstatus",
+      "Mjob",
+      "Fjob",
+      "reason",
+      "guardian",
+      "schoolsup",
+      "famsup",
+      "paid",
+      "activities",
+      "nursery",
+      "higher",
+      "internet",
+      "romantic"
+    ],
+    "categorical_values": {
+      "school": [
+        "GP",
+        "MS"
+      ],
+      "sex": [
+        "F",
+        "M"
+      ],
+      "address": [
+        "R",
+        "U"
+      ],
+      "famsize": [
+        "GT3",
+        "LE3"
+      ],
+      "Pstatus": [
+        "A",
+        "T"
+      ],
+      "Mjob": [
+        "at_home",
+        "health",
+        "other",
+        "services",
+        "teacher"
+      ],
+      "Fjob": [
+        "at_home",
+        "health",
+        "other",
+        "services",
+        "teacher"
+      ],
+      "reason": [
+        "course",
+        "home",
+        "other",
+        "reputation"
+      ],
+      "guardian": [
+        "father",
+        "mother",
+        "other"
+      ],
+      "schoolsup": [
+        "no",
+        "yes"
+      ],
+      "famsup": [
+        "no",
+        "yes"
+      ],
+      "paid": [
+        "no",
+        "yes"
+      ],
+      "activities": [
+        "no",
+        "yes"
+      ],
+      "nursery": [
+        "no",
+        "yes"
+      ],
+      "higher": [
+        "no",
+        "yes"
+      ],
+      "internet": [
+        "no",
+        "yes"
+      ],
+      "romantic": [
+        "no",
+        "yes"
+      ]
+    },
+    "numeric_ranges": {
+      "age": [
+        15.0,
+        22.0
+      ],
+      "Medu": [
+        0.0,
+        4.0
+      ],
+      "Fedu": [
+        0.0,
+        4.0
+      ],
+      "traveltime": [
+        1.0,
+        4.0
+      ],
+      "studytime": [
+        1.0,
+        4.0
+      ],
+      "failures": [
+        0.0,
+        3.0
+      ],
+      "famrel": [
+        1.0,
+        5.0
+      ],
+      "freetime": [
+        1.0,
+        5.0
+      ],
+      "goout": [
+        1.0,
+        5.0
+      ],
+      "Dalc": [
+        1.0,
+        5.0
+      ],
+      "Walc": [
+        1.0,
+        5.0
+      ],
+      "health": [
+        1.0,
+        5.0
+      ],
+      "absences": [
+        0.0,
+        75.0
+      ],
+      "Parental_Education_Avg": [
+        0.5,
+        4.0
+      ],
+      "Total_Alcohol": [
+        2.0,
+        10.0
+      ]
+    },
+    "model_name": "Gradient Boosting",
+    "output_range": [
+      0,
+      20
+    ],
+    "best_params": {
+      "learning_rate": 0.03,
+      "max_depth": 2,
+      "n_estimators": 200,
+      "subsample": 0.8
+    },
+    "test_metrics": {
+      "MAE": 3.4440244265817803,
+      "RMSE": 4.548585035102284,
+      "R2": 0.16728605767725735,
+      "Within \u00b11": 0.24050632911392406,
+      "Within \u00b12": 0.43037974683544306
+    }
+  },
+  "clustering": {
+    "k": 5,
+    "input_columns": [
+      "age",
+      "traveltime",
+      "studytime",
+      "failures",
+      "famrel",
+      "freetime",
+      "goout",
+      "Dalc",
+      "Walc",
+      "health",
+      "Medu",
+      "Fedu",
+      "schoolsup",
+      "famsup",
+      "paid",
+      "activities",
+      "higher",
+      "internet",
+      "romantic",
+      "absences"
+    ],
+    "binary_columns_yes_no": [
+      "schoolsup",
+      "famsup",
+      "paid",
+      "activities",
+      "higher",
+      "internet",
+      "romantic"
+    ],
+    "silhouette": 0.09063735091160464,
+    "group_sizes": {
+      "0": 116,
+      "1": 47,
+      "2": 153,
+      "3": 20,
+      "4": 59
+    },
+    "group_outcomes": {
+      "0": {
+        "Students": 116.0,
+        "Mean_G3": 9.44,
+        "Median_G3": 10.5,
+        "Pct_Low": 37.07,
+        "Pct_High": 12.93,
+        "Mean_Failures": 0.45,
+        "Mean_Absences": 4.85
+      },
+      "1": {
+        "Students": 47.0,
+        "Mean_G3": 9.49,
+        "Median_G3": 10.0,
+        "Pct_Low": 44.68,
+        "Pct_High": 4.26,
+        "Mean_Failures": 0.3,
+        "Mean_Absences": 5.94
+      },
+      "2": {
+        "Students": 153.0,
+        "Mean_G3": 11.97,
+        "Median_G3": 13.0,
+        "Pct_Low": 20.26,
+        "Pct_High": 32.68,
+        "Mean_Failures": 0.08,
+        "Mean_Absences": 4.56
+      },
+      "3": {
+        "Students": 20.0,
+        "Mean_G3": 6.8,
+        "Median_G3": 8.0,
+        "Pct_Low": 65.0,
+        "Pct_High": 0.0,
+        "Mean_Failures": 1.3,
+        "Mean_Absences": 7.65
+      },
+      "4": {
+        "Students": 59.0,
+        "Mean_G3": 10.27,
+        "Median_G3": 10.0,
+        "Pct_Low": 37.29,
+        "Pct_High": 10.17,
+        "Mean_Failures": 0.46,
+        "Mean_Absences": 9.54
+      }
+    },
+    "group_descriptions": {
+      "0": {
+        "higher_than_average": [
+          "age (+0.2)",
+          "higher (+0.2)",
+          "traveltime (+0.2)"
+        ],
+        "lower_than_average": [
+          "Medu (-0.9)",
+          "Fedu (-0.8)",
+          "famsup (-0.5)"
+        ]
+      },
+      "1": {
+        "higher_than_average": [
+          "schoolsup (+2.6)",
+          "higher (+0.2)",
+          "famsup (+0.2)"
+        ],
+        "lower_than_average": [
+          "age (-0.7)",
+          "Walc (-0.4)",
+          "Dalc (-0.3)"
+        ]
+      },
+      "2": {
+        "higher_than_average": [
+          "Medu (+0.6)",
+          "Fedu (+0.6)",
+          "famsup (+0.3)"
+        ],
+        "lower_than_average": [
+          "schoolsup (-0.4)",
+          "Dalc (-0.4)",
+          "Walc (-0.3)"
+        ]
+      },
+      "3": {
+        "higher_than_average": [
+          "failures (+1.3)",
+          "age (+0.9)",
+          "romantic (+0.5)"
+        ],
+        "lower_than_average": [
+          "higher (-4.3)",
+          "paid (-0.8)",
+          "studytime (-0.8)"
+        ]
+      },
+      "4": {
+        "higher_than_average": [
+          "Dalc (+1.7)",
+          "Walc (+1.4)",
+          "goout (+0.8)"
+        ],
+        "lower_than_average": [
+          "studytime (-0.4)",
+          "schoolsup (-0.2)",
+          "famrel (-0.2)"
+        ]
+      }
+    },
+    "group_z_profiles": {
+      "0": {
+        "schoolsup": -0.3850400160418275,
+        "famsup": -0.4613168576834949,
+        "paid": -0.2795017820991151,
+        "activities": -0.12118882615460244,
+        "higher": 0.23094010767585155,
+        "internet": -0.430225075586287,
+        "romantic": 0.0043028887679862505,
+        "absences": -0.10541605843973097,
+        "age": 0.23837975637929257,
+        "traveltime": 0.16112565795983796,
+        "studytime": -0.021715760754170116,
+        "failures": 0.15362495903622048,
+        "famrel": -0.06294955092791422,
+        "freetime": -0.1323127286419257,
+        "goout": -0.1831947076672868,
+        "Dalc": -0.28874878349478295,
+        "Walc": -0.17942986648099876,
+        "health": -0.026782761895454872,
+        "Medu": -0.8903885627839204,
+        "Fedu": -0.8209333958627563
+      },
+      "1": {
+        "schoolsup": 2.5971326572233115,
+        "famsup": 0.2273379052566081,
+        "paid": -0.06562127419887794,
+        "activities": 0.046115510154850735,
+        "higher": 0.23094010767585085,
+        "internet": -0.06540793336354296,
+        "romantic": -0.25738972977184627,
+        "absences": 0.07022684667027798,
+        "age": -0.7132373029965482,
+        "traveltime": -0.1851110979934667,
+        "studytime": 0.18617339744273312,
+        "failures": -0.0488816918608796,
+        "famrel": -0.03284135021598156,
+        "freetime": -0.23601020446248222,
+        "goout": -0.11704388224808134,
+        "Dalc": -0.2776151557141941,
+        "Walc": -0.3586756190202335,
+        "health": -0.10815302491116388,
+        "Medu": -0.06266622523632112,
+        "Fedu": 0.16618051378704607
+      },
+      "2": {
+        "schoolsup": -0.3850400160418275,
+        "famsup": 0.32553821350877526,
+        "paid": 0.27404483068330887,
+        "activities": 0.10647820872126483,
+        "higher": 0.23094010767585146,
+        "internet": 0.3077322044580689,
+        "romantic": 0.012067079443230279,
+        "absences": -0.16688602208325018,
+        "age": -0.12061807934442342,
+        "traveltime": -0.2773376454973781,
+        "studytime": 0.2306375058020408,
+        "failures": -0.3355417522205284,
+        "famrel": 0.1570741812677431,
+        "freetime": -0.06566620278775503,
+        "goout": -0.16844816162620507,
+        "Dalc": -0.37171870148689445,
+        "Walc": -0.34829671759877234,
+        "health": -0.046260237636419024,
+        "Medu": 0.6476884878305244,
+        "Fedu": 0.5785746811302744
+      },
+      "3": {
+        "schoolsup": -0.235931382378571,
+        "famsup": -0.43654185309002386,
+        "paid": -0.8193199865481814,
+        "activities": -0.4177871276295192,
+        "higher": -4.3301270189222025,
+        "internet": -0.08822129643515389,
+        "romantic": 0.45754050566253135,
+        "absences": -0.1557380095276964,
+        "age": 0.905346449748851,
+        "traveltime": 0.3616006891255004,
+        "studytime": -0.7581248082954531,
+        "failures": 1.3004053055066787,
+        "famrel": -0.1053058496165377,
+        "freetime": 0.2651942620035421,
+        "goout": 0.1719082020518693,
+        "Dalc": 0.3023643803375699,
+        "Walc": 0.4344832710145563,
+        "health": 0.0688272971480032,
+        "Medu": -0.7311182775654995,
+        "Fedu": -0.7558908756406614
+      },
+      "4": {
+        "schoolsup": -0.23340411740122746,
+        "famsup": 0.029684141342077683,
+        "paid": 0.1688804618179986,
+        "activities": 0.06703477076089466,
+        "higher": 0.23094010767585085,
+        "internet": 0.12985898784261887,
+        "romantic": 0.01018828701907722,
+        "absences": 0.6368800433016406,
+        "age": 0.10538540077220196,
+        "traveltime": 0.4272930722193334,
+        "studytime": -0.44671463820555896,
+        "failures": 0.16621569913333675,
+        "famrel": -0.22170409108211575,
+        "freetime": 0.5285389816721315,
+        "goout": 0.8319670041158824,
+        "Dalc": 1.6503126258424652,
+        "Walc": 1.3944296775943683,
+        "health": 0.23544513501880623,
+        "Medu": 0.368752759021723,
+        "Fedu": 0.23752001816898022
+      }
+    },
+    "group_names": {
+      "0": "G0 Medium-risk: less educated mother",
+      "1": "G1 Higher-risk: extra school support",
+      "2": "G2 Lower-risk: highly educated mother & highly educated father",
+      "3": "G3 Higher-risk: previous failures & older students",
+      "4": "G4 Medium-risk: weekday alcohol & weekend alcohol"
+    }
+  }
+}

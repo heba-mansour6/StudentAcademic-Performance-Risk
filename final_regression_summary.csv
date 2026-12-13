@@ -1,0 +1,16 @@
+Scenario,Stage,Model,MAE,RMSE,R2,Within ±1,Within ±2,Selected
+A,Baseline,Baseline: Mean,3.722,4.985,-0.0,0.304,0.405,
+A,Baseline,Baseline: G3 = G2,1.266,2.556,0.737,0.835,0.899,
+A,Tuned,Linear Regression,1.615,2.44,0.76,0.494,0.772,
+A,Tuned,Ridge,1.574,2.456,0.757,0.468,0.81,
+A,Tuned,Lasso,1.374,2.407,0.767,0.646,0.873,
+A,Tuned,Decision Tree,1.031,1.753,0.876,0.709,0.873,
+A,Tuned,Random Forest,1.175,1.98,0.842,0.646,0.873,
+A,Tuned,Gradient Boosting,1.249,2.063,0.829,0.633,0.861,BEST
+B,Baseline,Baseline: Mean,3.722,4.985,-0.0,0.304,0.405,
+B,Tuned,Linear Regression,3.82,5.01,-0.01,0.177,0.405,
+B,Tuned,Ridge,3.61,4.75,0.092,0.19,0.367,
+B,Tuned,Lasso,3.688,4.839,0.057,0.165,0.354,
+B,Tuned,Decision Tree,3.363,4.497,0.186,0.304,0.367,
+B,Tuned,Random Forest,3.332,4.415,0.216,0.266,0.392,
+B,Tuned,Gradient Boosting,3.444,4.549,0.167,0.241,0.43,BEST

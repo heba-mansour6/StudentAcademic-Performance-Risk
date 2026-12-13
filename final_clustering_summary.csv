@@ -1,0 +1,12 @@
+Metric,Value
+Number of groups (K),5.0
+Silhouette score,0.0906
+Calinski-Harabasz,29.5853
+Davies-Bouldin,2.4346
+Agreement K-Means vs Ward (ARI),0.3548
+Stability – random starts (mean ARI),0.762
+Stability – 80% subsamples (mean ARI),0.6941
+ANOVA p-value (G3 ~ group),0.0
+Kruskal-Wallis p-value,0.0
+Chi-square p-value (category ~ group),0.0
+Eta squared (variance of G3 explained),0.0945
