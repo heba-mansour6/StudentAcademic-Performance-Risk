@@ -1,0 +1,489 @@
+{
+  "with_grades": {
+    "scenario": "A - with G1 and G2",
+    "model_name": "Decision Tree",
+    "classes": [
+      "Low",
+      "Medium",
+      "High"
+    ],
+    "input_columns": [
+      "school",
+      "sex",
+      "age",
+      "address",
+      "famsize",
+      "Pstatus",
+      "Medu",
+      "Fedu",
+      "Mjob",
+      "Fjob",
+      "reason",
+      "guardian",
+      "traveltime",
+      "studytime",
+      "failures",
+      "schoolsup",
+      "famsup",
+      "paid",
+      "activities",
+      "nursery",
+      "higher",
+      "internet",
+      "romantic",
+      "famrel",
+      "freetime",
+      "goout",
+      "Dalc",
+      "Walc",
+      "health",
+      "absences",
+      "G1",
+      "G2",
+      "Previous_Grades_Avg",
+      "Parental_Education_Avg",
+      "Total_Alcohol"
+    ],
+    "numeric_columns": [
+      "age",
+      "Medu",
+      "Fedu",
+      "traveltime",
+      "studytime",
+      "failures",
+      "famrel",
+      "freetime",
+      "goout",
+      "Dalc",
+      "Walc",
+      "health",
+      "absences",
+      "G1",
+      "G2",
+      "Previous_Grades_Avg",
+      "Parental_Education_Avg",
+      "Total_Alcohol"
+    ],
+    "categorical_columns": [
+      "school",
+      "sex",
+      "address",
+      "famsize",
+      "Pstatus",
+      "Mjob",
+      "Fjob",
+      "reason",
+      "guardian",
+      "schoolsup",
+      "famsup",
+      "paid",
+      "activities",
+      "nursery",
+      "higher",
+      "internet",
+      "romantic"
+    ],
+    "categorical_values": {
+      "school": [
+        "GP",
+        "MS"
+      ],
+      "sex": [
+        "F",
+        "M"
+      ],
+      "address": [
+        "R",
+        "U"
+      ],
+      "famsize": [
+        "GT3",
+        "LE3"
+      ],
+      "Pstatus": [
+        "A",
+        "T"
+      ],
+      "Mjob": [
+        "at_home",
+        "health",
+        "other",
+        "services",
+        "teacher"
+      ],
+      "Fjob": [
+        "at_home",
+        "health",
+        "other",
+        "services",
+        "teacher"
+      ],
+      "reason": [
+        "course",
+        "home",
+        "other",
+        "reputation"
+      ],
+      "guardian": [
+        "father",
+        "mother",
+        "other"
+      ],
+      "schoolsup": [
+        "no",
+        "yes"
+      ],
+      "famsup": [
+        "no",
+        "yes"
+      ],
+      "paid": [
+        "no",
+        "yes"
+      ],
+      "activities": [
+        "no",
+        "yes"
+      ],
+      "nursery": [
+        "no",
+        "yes"
+      ],
+      "higher": [
+        "no",
+        "yes"
+      ],
+      "internet": [
+        "no",
+        "yes"
+      ],
+      "romantic": [
+        "no",
+        "yes"
+      ]
+    },
+    "numeric_ranges": {
+      "age": [
+        15.0,
+        22.0
+      ],
+      "Medu": [
+        0.0,
+        4.0
+      ],
+      "Fedu": [
+        0.0,
+        4.0
+      ],
+      "traveltime": [
+        1.0,
+        4.0
+      ],
+      "studytime": [
+        1.0,
+        4.0
+      ],
+      "failures": [
+        0.0,
+        3.0
+      ],
+      "famrel": [
+        1.0,
+        5.0
+      ],
+      "freetime": [
+        1.0,
+        5.0
+      ],
+      "goout": [
+        1.0,
+        5.0
+      ],
+      "Dalc": [
+        1.0,
+        5.0
+      ],
+      "Walc": [
+        1.0,
+        5.0
+      ],
+      "health": [
+        1.0,
+        5.0
+      ],
+      "absences": [
+        0.0,
+        75.0
+      ],
+      "G1": [
+        3.0,
+        19.0
+      ],
+      "G2": [
+        0.0,
+        19.0
+      ],
+      "Previous_Grades_Avg": [
+        2.0,
+        19.0
+      ],
+      "Parental_Education_Avg": [
+        0.5,
+        4.0
+      ],
+      "Total_Alcohol": [
+        2.0,
+        10.0
+      ]
+    },
+    "best_params": {
+      "class_weight": null,
+      "criterion": "gini",
+      "max_depth": 3,
+      "min_samples_leaf": 3
+    },
+    "test_metrics": {
+      "Accuracy": 0.8734177215189873,
+      "Balanced Acc": 0.9001349527665318,
+      "Macro F1": 0.8941798941798943,
+      "Weighted F1": 0.8744223427767733,
+      "Low Recall": 0.8846153846153846,
+      "ROC-AUC (OvR)": 0.9538993151752616
+    }
+  },
+  "early_warning": {
+    "scenario": "B - early warning (no grades)",
+    "model_name": "Random Forest",
+    "classes": [
+      "Low",
+      "Medium",
+      "High"
+    ],
+    "input_columns": [
+      "school",
+      "sex",
+      "age",
+      "address",
+      "famsize",
+      "Pstatus",
+      "Medu",
+      "Fedu",
+      "Mjob",
+      "Fjob",
+      "reason",
+      "guardian",
+      "traveltime",
+      "studytime",
+      "failures",
+      "schoolsup",
+      "famsup",
+      "paid",
+      "activities",
+      "nursery",
+      "higher",
+      "internet",
+      "romantic",
+      "famrel",
+      "freetime",
+      "goout",
+      "Dalc",
+      "Walc",
+      "health",
+      "absences",
+      "Parental_Education_Avg",
+      "Total_Alcohol"
+    ],
+    "numeric_columns": [
+      "age",
+      "Medu",
+      "Fedu",
+      "traveltime",
+      "studytime",
+      "failures",
+      "famrel",
+      "freetime",
+      "goout",
+      "Dalc",
+      "Walc",
+      "health",
+      "absences",
+      "Parental_Education_Avg",
+      "Total_Alcohol"
+    ],
+    "categorical_columns": [
+      "school",
+      "sex",
+      "address",
+      "famsize",
+      "Pstatus",
+      "Mjob",
+      "Fjob",
+      "reason",
+      "guardian",
+      "schoolsup",
+      "famsup",
+      "paid",
+      "activities",
+      "nursery",
+      "higher",
+      "internet",
+      "romantic"
+    ],
+    "categorical_values": {
+      "school": [
+        "GP",
+        "MS"
+      ],
+      "sex": [
+        "F",
+        "M"
+      ],
+      "address": [
+        "R",
+        "U"
+      ],
+      "famsize": [
+        "GT3",
+        "LE3"
+      ],
+      "Pstatus": [
+        "A",
+        "T"
+      ],
+      "Mjob": [
+        "at_home",
+        "health",
+        "other",
+        "services",
+        "teacher"
+      ],
+      "Fjob": [
+        "at_home",
+        "health",
+        "other",
+        "services",
+        "teacher"
+      ],
+      "reason": [
+        "course",
+        "home",
+        "other",
+        "reputation"
+      ],
+      "guardian": [
+        "father",
+        "mother",
+        "other"
+      ],
+      "schoolsup": [
+        "no",
+        "yes"
+      ],
+      "famsup": [
+        "no",
+        "yes"
+      ],
+      "paid": [
+        "no",
+        "yes"
+      ],
+      "activities": [
+        "no",
+        "yes"
+      ],
+      "nursery": [
+        "no",
+        "yes"
+      ],
+      "higher": [
+        "no",
+        "yes"
+      ],
+      "internet": [
+        "no",
+        "yes"
+      ],
+      "romantic": [
+        "no",
+        "yes"
+      ]
+    },
+    "numeric_ranges": {
+      "age": [
+        15.0,
+        22.0
+      ],
+      "Medu": [
+        0.0,
+        4.0
+      ],
+      "Fedu": [
+        0.0,
+        4.0
+      ],
+      "traveltime": [
+        1.0,
+        4.0
+      ],
+      "studytime": [
+        1.0,
+        4.0
+      ],
+      "failures": [
+        0.0,
+        3.0
+      ],
+      "famrel": [
+        1.0,
+        5.0
+      ],
+      "freetime": [
+        1.0,
+        5.0
+      ],
+      "goout": [
+        1.0,
+        5.0
+      ],
+      "Dalc": [
+        1.0,
+        5.0
+      ],
+      "Walc": [
+        1.0,
+        5.0
+      ],
+      "health": [
+        1.0,
+        5.0
+      ],
+      "absences": [
+        0.0,
+        75.0
+      ],
+      "Parental_Education_Avg": [
+        0.5,
+        4.0
+      ],
+      "Total_Alcohol": [
+        2.0,
+        10.0
+      ]
+    },
+    "best_params": {
+      "class_weight": "balanced",
+      "max_depth": 5,
+      "max_features": 0.5,
+      "min_samples_leaf": 2,
+      "n_estimators": 200
+    },
+    "test_metrics": {
+      "Accuracy": 0.569620253164557,
+      "Balanced Acc": 0.5455690508322087,
+      "Macro F1": 0.542441209406495,
+      "Weighted F1": 0.5758147050902236,
+      "Low Recall": 0.5384615384615384,
+      "ROC-AUC (OvR)": 0.6406132169922074
+    }
+  }
+}
