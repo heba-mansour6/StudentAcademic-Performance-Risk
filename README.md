@@ -1,5 +1,7 @@
 # StudentAcademic-Performance-Risk
 
+**Live app:** <!-- TODO: paste the deployed Streamlit URL here, then delete this comment -->
+_TODO: deployed app URL goes here (Streamlit Community Cloud). The app is served from `app/app.py`._
 
 ## Dataset
 
@@ -81,9 +83,10 @@ accuracy. Both Original and Engineered features will be considered in the modeli
 
 **Note:** the high R2 values are largely driven by `G1` and `G2`, which are consistent with the
 prediction scenario above but make the models depend heavily on previous grades.
+
 ## Part C – Classification (Member 3)
 
-**Notebook:** `Classification_Model.ipynb` (self-contained; upload `student-mat.csv` to Colab, then *Run all*)
+**Notebook:** [`notebooks/03_Classification_Model.ipynb`](notebooks/03_Classification_Model.ipynb) (self-contained; upload `student-mat.csv` to Colab, then *Run all*)
 
 **Goal:** predict each student's risk category (`Low` 0-9, `Medium` 10-14, `High` 15-20).
 
@@ -155,9 +158,10 @@ Removing `G1`/`G2` lowers Macro F1 by **0.35**.
 `risk_classifier_with_grades.joblib`, `risk_classifier_early_warning.joblib`, `risk_classifier_metadata.json`
 
 Both models are full Pipelines that accept a raw `DataFrame`, so inference preprocessing matches training (verified: the reloaded model reproduces the original predictions).
+
 ## Part D – Regression and Clustering (Member 4)
 
-**Notebook:** `Regression_Clustering.ipynb` (self-contained; upload `student-mat.csv` to Colab, then *Run all*)
+**Notebook:** [`notebooks/04_Regression_Clustering.ipynb`](notebooks/04_Regression_Clustering.ipynb) (self-contained; upload `student-mat.csv` to Colab, then *Run all*)
 
 ### 1. Regression: predicting G3
 
@@ -203,13 +207,48 @@ Groups differ significantly in G3 (ANOVA p < 0.001) although grades were not use
 ### 4. Saved Files
 
 `grade_regressor_with_grades.joblib`, `grade_regressor_early_warning.joblib`, `behaviour_cluster_pipeline.joblib` (assigns a new student to a group), `regression_clustering_metadata.json`, `cluster_summary_table.csv`
+
+## How to run
+
+### The web app
+
+```bash
+pip install -r requirements.txt
+streamlit run app/app.py
+```
+
+The app opens at `http://localhost:8501`. It loads the saved pipelines from `app/models/`, the
+metadata from `app/metadata/` and the charts from `results/`, so keep the repository structure as
+it is. Two scenarios are available in the sidebar: **A** uses the first two period grades,
+**B** is the early-warning case with no grades.
+
+Deployment: push the repository, then create the app on
+[Streamlit Community Cloud](https://share.streamlit.io) with `app/app.py` as the main file path.
+`requirements.txt` is installed automatically. **Keep `scikit-learn==1.6.1`**: the saved
+`.joblib` pipelines were pickled with that version and do not load on newer releases.
+
+### The notebooks
+
+The four notebooks run in order and each one is self-contained:
+
+| Notebook | Contents |
+|---|---|
+| [`notebooks/01_EDA_Preprocessing.ipynb`](notebooks/01_EDA_Preprocessing.ipynb) | Dataset understanding, quality checks, EDA visualisations |
+| [`notebooks/02_Feature_Engineering_Selection_PCA.ipynb`](notebooks/02_Feature_Engineering_Selection_PCA.ipynb) | Grade categories, engineered features, SelectKBest, PCA, feature-set comparison |
+| [`notebooks/03_Classification_Model.ipynb`](notebooks/03_Classification_Model.ipynb) | Baselines, Logistic Regression, Decision Tree, Random Forest, tuning, error analysis |
+| [`notebooks/04_Regression_Clustering.ipynb`](notebooks/04_Regression_Clustering.ipynb) | Regression models, K-Means and Ward clustering, validation of the groups |
+
+To run one in Colab: open the notebook, upload `student-mat.csv` from `app/data/` to the session
+(Files panel), then *Runtime > Run all*. Notebooks 03 and 04 also re-save the models and metadata
+used by the app.
+
 ## Status
 
 | Stage | Status | Owner |
 |---|---|---|
 | Dataset + EDA + Preprocessing | Done | Noor Refaat |
 | Grade categories + Feature engineering + Feature selection + PCA + comparison | Done | Heba Mohamed |
-| Classification (LR, DT, RF) | To do | Salma Waleed|
-| Regression + K-Means | To do | Rahma Ahmed |
-| Streamlit app | To do | Youmna  |
-| Report + presentation | To do | Malak |
+| Classification (LR, DT, RF, tuning, error analysis) | Done | Salma Waleed |
+| Regression + K-Means clustering | Done | Rahma Ahmed |
+| Streamlit app (`app/app.py`) | Built, deployment pending | Youmna |
+| PDF report + presentation + recorded demo | In progress | Malak |
