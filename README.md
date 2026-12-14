@@ -1,6 +1,6 @@
 # StudentAcademic-Performance-Risk
 
-**Live app:** <!-- TODO:https://studentacademic-performance-risk-qddwq3cxkbfdl3bjue6gds.streamlit.app
+**Live app:** https://studentacademic-performance-risk-qddwq3cxkbfdl3bjue6gds.streamlit.app
 
 ## Dataset
 
