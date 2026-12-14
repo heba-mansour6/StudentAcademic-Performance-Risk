@@ -1,7 +1,6 @@
 # StudentAcademic-Performance-Risk
 
-**Live app:** <!-- TODO: paste the deployed Streamlit URL here, then delete this comment -->
-_TODO: deployed app URL goes here (Streamlit Community Cloud). The app is served from `app/app.py`._
+**Live app:** <!-- TODO:https://studentacademic-performance-risk-qddwq3cxkbfdl3bjue6gds.streamlit.app
 
 ## Dataset
 
