@@ -1,6 +1,7 @@
 # StudentAcademic-Performance-Risk
 
 **Live app:** https://studentacademic-performance-risk-qddwq3cxkbfdl3bjue6gds.streamlit.app
+_Deployed on Streamlit Community Cloud, served from `app/app.py`._
 
 ## Dataset
 
@@ -249,5 +250,5 @@ used by the app.
 | Grade categories + Feature engineering + Feature selection + PCA + comparison | Done | Heba Mohamed |
 | Classification (LR, DT, RF, tuning, error analysis) | Done | Salma Waleed |
 | Regression + K-Means clustering | Done | Rahma Ahmed |
-| Streamlit app (`app/app.py`) | Built, deployment pending | Youmna |
+| Streamlit app (`app/app.py`) | Done, live | Yomna |
 | PDF report + presentation + recorded demo | In progress | Malak |
